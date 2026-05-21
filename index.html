@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adobe Illustrator 인터페이스 진화 구조</title>
+  <style>
+    :root {
+      --bg: #f7f3ea;
+      --paper: #fffaf0;
+      --ink: #1f1f1f;
+      --muted: #746b5d;
+      --orange: #ff9f1c;
+      --orange-dark: #e46f00;
+      --yellow: #ffd166;
+      --cream: #fff4d6;
+      --line: rgba(31,31,31,0.14);
+      --shadow: 0 20px 60px rgba(55, 37, 10, 0.12);
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255, 209, 102, 0.45), transparent 28%),
+        radial-gradient(circle at 90% 20%, rgba(255, 159, 28, 0.22), transparent 26%),
+        linear-gradient(135deg, #fffaf0 0%, var(--bg) 50%, #f1eadb 100%);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 250, 240, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #300;
+      color: var(--orange);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      box-shadow: inset 0 0 0 2px rgba(255, 159, 28, 0.7);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 159, 28, 0.14);
+      color: var(--orange-dark);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 44px 22px 80px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      min-height: 560px;
+    }
+
+    .hero-copy {
+      padding: 34px;
+      border-radius: var(--radius);
+      background: rgba(255, 250, 240, 0.78);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 159, 28, 0.16);
+      color: var(--orange-dark);
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 6vw, 76px);
+      line-height: 0.98;
+      letter-spacing: -0.075em;
+    }
+
+    .hero-copy p {
+      max-width: 620px;
+      margin: 22px 0 0;
+      font-size: 18px;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .button {
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-weight: 900;
+      background: var(--ink);
+      color: white;
+      box-shadow: 0 12px 28px rgba(31,31,31,0.18);
+    }
+
+    .button.secondary {
+      background: white;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .interface-card {
+      min-height: 420px;
+      border-radius: var(--radius);
+      background: #29221c;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fake-window {
+      height: 100%;
+      border-radius: 20px;
+      background: #33281f;
+      border: 1px solid rgba(255,255,255,0.12);
+      display: grid;
+      grid-template-rows: 48px 1fr;
+      overflow: hidden;
+    }
+
+    .fake-topbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      background: rgba(0,0,0,0.16);
+    }
+
+    .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--orange); opacity: .85; }
+    .dot:nth-child(2) { background: var(--yellow); }
+    .dot:nth-child(3) { background: #ffefe0; }
+
+    .fake-ui {
+      display: grid;
+      grid-template-columns: 58px 1fr 150px;
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .toolbar, .panel, .canvas {
+      border-radius: 16px;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.09);
+    }
+
+    .toolbar {
+      display: grid;
+      gap: 8px;
+      padding: 10px;
+      align-content: start;
+    }
+
+    .tool {
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.14);
+    }
+
+    .tool.active { background: var(--orange); }
+
+    .canvas {
+      display: grid;
+      place-items: center;
+      background: #fff8e8;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .canvas::before {
+      content: "";
+      width: 210px;
+      height: 210px;
+      border-radius: 42% 58% 50% 50%;
+      background: linear-gradient(135deg, var(--orange), var(--yellow));
+      position: absolute;
+      transform: rotate(-14deg);
+      box-shadow: 18px 20px 0 rgba(31,31,31,0.13);
+    }
+
+    .canvas span {
+      position: relative;
+      z-index: 2;
+      font-size: 70px;
+      font-weight: 950;
+      color: #2b1600;
+      letter-spacing: -0.1em;
+    }
+
+    .panel {
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .panel-line {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+    }
+
+    .panel-line.wide { width: 100%; }
+    .panel-line.short { width: 56%; }
+    .panel-line.mid { width: 78%; }
+
+    .section {
+      margin-top: 70px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.055em;
+    }
+
+    .section-title p {
+      margin: 0;
+      max-width: 480px;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    .txs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .txs-card {
+      border-radius: 24px;
+      padding: 24px;
+      background: rgba(255, 250, 240, 0.86);
+      border: 1px solid rgba(31,31,31,0.08);
+      box-shadow: 0 14px 35px rgba(55,37,10,0.08);
+    }
+
+    .txs-letter {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: white;
+      font-size: 23px;
+      font-weight: 950;
+      margin-bottom: 16px;
+    }
+
+    .txs-card:nth-child(2) .txs-letter { background: var(--orange-dark); }
+    .txs-card:nth-child(3) .txs-letter { background: var(--orange); color: #2b1600; }
+
+    .txs-card h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      letter-spacing: -0.035em;
+    }
+
+    .txs-card p {
+      margin: 0;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 24px;
+      top: 20px;
+      bottom: 20px;
+      width: 2px;
+      background: linear-gradient(var(--orange), rgba(255,159,28,0.05));
+    }
+
+    .stage {
+      position: relative;
+      padding-left: 66px;
+    }
+
+    .stage-number {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 50px;
+      height: 50px;
+      border-radius: 18px;
+      background: var(--orange);
+      color: #2b1600;
+      font-weight: 950;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 25px rgba(255,159,28,0.25);
+    }
+
+    .stage-card {
+      border-radius: 26px;
+      background: rgba(255, 250, 240, 0.9);
+      border: 1px solid rgba(31,31,31,0.08);
+      padding: 24px;
+      box-shadow: 0 16px 40px rgba(55,37,10,0.08);
+    }
+
+    .stage-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+    }
+
+    .stage-head h3 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: -0.04em;
+    }
+
+    .stage-head span {
+      color: var(--orange-dark);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    details.feature {
+      border-radius: 20px;
+      background: white;
+      border: 1px solid rgba(31,31,31,0.08);
+      overflow: hidden;
+    }
+
+    details.feature summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 18px;
+      font-weight: 950;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.feature summary::-webkit-details-marker { display: none; }
+
+    details.feature summary::after {
+      content: "+";
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: var(--cream);
+      color: var(--orange-dark);
+    }
+
+    details.feature[open] summary::after { content: "–"; }
+
+    .feature-body {
+      padding: 0 18px 18px;
+      color: var(--muted);
+    }
+
+    .feature-body dl {
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .feature-body dt {
+      color: var(--ink);
+      font-weight: 900;
+      margin-bottom: 3px;
+    }
+
+    .feature-body dd {
+      margin: 0;
+      word-break: keep-all;
+    }
+
+    .insight {
+      border-radius: 30px;
+      padding: 34px;
+      background: #211a14;
+      color: white;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .insight h2 { color: white; }
+    .insight p { color: rgba(255,255,255,0.72); margin: 0; word-break: keep-all; }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 12px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-weight: 900;
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 22px 60px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .insight {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .txs-grid, .feature-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-title {
+        display: block;
+      }
+      .section-title p { margin-top: 10px; }
+      .nav-links { display: none; }
+      .fake-ui { grid-template-columns: 48px 1fr; }
+      .panel { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-mark">Ai</div>
+        <span>Illustrator UI Evolution</span>
+      </div>
+      <div class="nav-links">
+        <a href="#txs">TXS</a>
+        <a href="#stages">구조</a>
+        <a href="#insight">핵심</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Adobe Illustrator Interface History</div>
+        <h1>인터페이스는<br />문제 해결의 흔적이다</h1>
+        <p>
+          Adobe Illustrator의 UI는 단순히 버튼이 늘어난 결과가 아니다.
+          디자인 작업이 복잡해질수록 도구 찾기, 객체 관리, 수정, 출력, 학습 부담을 줄이기 위해
+          인터페이스가 기능별로 세분화된 과정이다.
+        </p>
+        <div class="cta-row">
+          <a class="button" href="#stages">구조 보기</a>
+          <a class="button secondary" href="#txs">TXS 먼저 보기</a>
+        </div>
+      </div>
+
+      <div class="interface-card" aria-label="Illustrator interface illustration">
+        <div class="fake-window">
+          <div class="fake-topbar">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="fake-ui">
+            <div class="toolbar">
+              <div class="tool active"></div>
+              <div class="tool"></div>
+              <div class="tool"></div>
+              <div class="tool"></div>
+              <div class="tool"></div>
+              <div class="tool"></div>
+            </div>
+            <div class="canvas"><span>Ai</span></div>
+            <div class="panel">
+              <div class="panel-line wide"></div>
+              <div class="panel-line short"></div>
+              <div class="panel-line mid"></div>
+              <div class="panel-line wide"></div>
+              <div class="panel-line short"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="txs">
+      <div class="section-title">
+        <h2>하나의 TXS</h2>
+        <p>전체 인터페이스 진화를 하나의 문제, 한계, 해결 구조로 압축한 흐름.</p>
+      </div>
+
+      <div class="txs-grid">
+        <article class="txs-card">
+          <div class="txs-letter">T</div>
+          <h3>문제</h3>
+          <p>
+            디자인 작업이 복잡해지면서 도구 찾기, 객체 관리, 수정, 반복 출력,
+            학습 부담이 커졌다.
+          </p>
+        </article>
+        <article class="txs-card">
+          <div class="txs-letter">X</div>
+          <h3>기존 방식의 한계</h3>
+          <p>
+            초기의 메뉴 + 툴바 + 캔버스 구조만으로는 수백 개 객체, 여러 효과,
+            반복 수정, 다양한 출력 형식을 감당하기 어려웠다.
+          </p>
+        </article>
+        <article class="txs-card">
+          <div class="txs-letter">S</div>
+          <h3>해결</h3>
+          <p>
+            인터페이스가 기능별로 세분화되며 도구 접근, 정보 구조, 수정 구조,
+            생산성, 예측, 생성 단계로 확장되었다.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="stages">
+      <div class="section-title">
+        <h2>인터페이스 세분화 구조</h2>
+        <p>각 기능이 어떤 역할을 하고, 어떤 문제를 해결했는지 단계별로 정리.</p>
+      </div>
+
+      <div class="timeline">
+        <section class="stage">
+          <div class="stage-number">1</div>
+          <div class="stage-card">
+            <div class="stage-head">
+              <h3>도구 접근 해결</h3>
+              <span>Tool Access</span>
+            </div>
+            <div class="feature-grid">
+              <details class="feature" open>
+                <summary>Menu Bar</summary>
+                <div class="feature-body">
+                  <dl>
+                    <div><dt>역할</dt><dd>파일, 편집, 오브젝트, 문자, 효과 등 전체 명령을 분류한다.</dd></div>
+                    <div><dt>해결 문제</dt><dd>기능을 어디에 저장하고 어떻게 찾을지 모르는 문제.</dd></div>
+                    <div><dt>의미</dt><dd>현실 작업실의 ‘서랍’을 디지털 명령 체계로 바꾼다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <details class="feature">
+                <summary>Tool Bar</summary>
+                <div class="feature-body">
+                  <dl>
+                    <div><dt>역할</dt><dd>선택, 펜, 도형, 문자, 브러시, 지우개 등 자주 쓰는 행동을 노출한다.</dd></div>
+                    <div><dt>해결 문제</dt><dd>매번 메뉴에서 도구를 찾는 비효율.</dd></div>
+                    <div><dt>의미</dt><dd>디자이너의 손에 가까운 ‘연필통’ 역할을 한다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage">
+          <div class="stage-number">2</div>
+          <div class="stage-card">
+            <div class="stage-head">
+              <h3>정보 구조 해결</h3>
+              <span>Information Structure</span>
+            </div>
+            <div class="feature-grid">
+              <details class="feature">
+                <summary>Layers Panel</summary>
+                <div class="feature-body">
+                  <dl>
+                    <div><dt>역할</dt><dd>객체를 층으로 나누어 숨기기, 잠금, 그룹, 이름 관리를 한다.</dd></div>
+                    <div><dt>해결 문제</dt><dd>객체가 많아질수록 어떤 요소가 어디 있는지 모르는 문제.</dd></div>
+                    <div><dt>의미</dt><dd>트레이싱지처럼 복잡한 작업을 분리해서 관리한다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <details class="feature">
+                <summary>Color Panel / Swatches</summary>
+                <div class="feature-body">
+                  <dl>
+                    <div><dt>역할</dt><dd>색상 선택, 저장, 재사용, RGB/CMYK 관리를 한다.</dd></div>
+                    <div><dt>해결 문제</dt><dd>색을 매번 새로 만들거나 일관성 없이 쓰는 문제.</dd></div>
+                    <div><dt>의미</dt><dd>브랜드 컬러와 인쇄 색상을 체계화한다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <details class="feature">
+                <summary>Stroke Panel</summary>
+                <div class="feature-body">
+                  <dl>
+                    <div><dt>역할</dt><dd>선 굵기, 끝 모양, 점선, 모서리, 선 정렬을 조정한다.</dd></div>
+                    <div><dt>해결 문제</dt><dd>선을 단순한 외곽선이 아니라 디자인 요소로 다뤄야 하는 문제.</dd></div>
+                    <div><dt>의미</dt><dd>선을 ‘그린 결과’가 아니라 조절 가능한 속성으로 전환한다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <details class="feature">
+                <summary>Align Panel</summary>
+                <div class="feature-body">
+                  <dl>
+                    <div><dt>역할</dt><dd>객체 정렬, 간격 맞춤, 기준점 설정을 한다.</dd></div>
+                    <div><dt>해결 문제</dt><dd>눈대중 배치로 생기는 오차.</dd></div>
+                    <div><dt>의미</dt><dd>감각적 배치를 수학적 배치로 보정한다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage">
+          <div class="stage-number">3</div>
+          <div class="stage-card">
+            <div class="stage-head">
+              <h3>수정 구조 해결</h3>
+              <span>Editable Structure</span>
+            </div>
+            <div class="feature-grid">
+              <details class="feature" open>
+                <summary>Appearance Panel</summary>
+                <div class="feature-body">
+                  <dl>
+                    <div><dt>역할</dt><dd>한 객체 안에 여러 Fill, Stroke, Effect를 쌓아 관리하고 효과 적용 순서를 조정한다.</dd></div>
+                    <div><dt>해결 문제</dt><dd>테두리, 그림자, 효과를 만들 때 객체를 계속 복사하고 각각 수정해야 했던 문제.</dd></div>
+                    <div><dt>의미</dt><dd>결과물을 직접 고치는 방식에서 객체 안에 외형 규칙을 저장하는 방식으로 바꾼다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <details class="feature">
+                <summary>Transparency Panel</summary>
+                <div class="feature-body">
+                  <dl>
+                    <div><dt>역할</dt><dd>Opacity, Blending Mode, Opacity Mask, Knockout Group을 제어한다.</dd></div>
+                    <div><dt>해결 문제</dt><dd>반투명 효과와 합성을 매번 별도 이미지처럼 만들어야 했던 문제.</dd></div>
+                    <div><dt>의미</dt><dd>벡터 일러스트를 평면 도형에서 깊이감, 빛, 겹침, 합성 표현으로 확장한다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <details class="feature">
+                <summary>Pathfinder Panel</summary>
+                <div class="feature-body">
+                  <dl>
+                    <div><dt>역할</dt><dd>Unite, Minus Front, Intersect, Exclude, Divide 등 도형 계산을 수행한다.</dd></div>
+                    <div><dt>해결 문제</dt><dd>복잡한 형태를 펜툴로 하나하나 그리고 수동으로 자르던 문제.</dd></div>
+                    <div><dt>의미</dt><dd>그림을 손으로 그리는 방식에서 도형 계산으로 만드는 방식으로 확장한다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <details class="feature">
+                <summary>Workspace</summary>
+                <div class="feature-body">
+                  <dl>
+                    <div><dt>역할</dt><dd>패널 위치를 저장하고 작업 목적별 화면 구성을 전환한다.</dd></div>
+                    <div><dt>해결 문제</dt><dd>기능이 많아질수록 화면이 복잡해지고 매번 패널을 다시 배치해야 하는 문제.</dd></div>
+                    <div><dt>의미</dt><dd>하나의 고정 UI에서 사용자별·작업별 맞춤 UI로 변화한다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage">
+          <div class="stage-number">4</div>
+          <div class="stage-card">
+            <div class="stage-head">
+              <h3>생산성 해결</h3>
+              <span>Productivity</span>
+            </div>
+            <div class="feature-grid">
+              <details class="feature">
+                <summary>Properties Panel</summary>
+                <div class="feature-body">
+                  <dl>
+                    <div><dt>역할</dt><dd>선택한 객체에 필요한 설정만 자동으로 표시한다.</dd></div>
+                    <div><dt>해결 문제</dt><dd>Stroke, Align, Transform 등을 사용자가 직접 찾아야 하는 문제.</dd></div>
+                    <div><dt>의미</dt><dd>기능 중심 UI에서 객체 중심 UI로 변화한다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <details class="feature">
+                <summary>Libraries</summary>
+                <div class="feature-body">
+                  <dl>
+                    <div><dt>역할</dt><dd>색, 로고, 그래픽, 스타일을 저장하고 여러 파일에서 재사용한다.</dd></div>
+                    <div><dt>해결 문제</dt><dd>파일마다 같은 리소스를 다시 만드는 문제.</dd></div>
+                    <div><dt>의미</dt><dd>개인 파일 작업에서 브랜드 시스템 작업으로 확장한다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <details class="feature">
+                <summary>Asset Export</summary>
+                <div class="feature-body">
+                  <dl>
+                    <div><dt>역할</dt><dd>오브젝트나 아트보드를 PNG, SVG, JPG 등으로 일괄 출력한다.</dd></div>
+                    <div><dt>해결 문제</dt><dd>아이콘, UI 자산을 하나씩 저장해야 하는 반복 노동.</dd></div>
+                    <div><dt>의미</dt><dd>인쇄 중심 출력에서 웹·앱용 다중 출력으로 변화한다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <details class="feature">
+                <summary>Touch Workspace</summary>
+                <div class="feature-body">
+                  <dl>
+                    <div><dt>역할</dt><dd>터치·펜 입력에 맞게 버튼과 작업 공간을 단순화한다.</dd></div>
+                    <div><dt>해결 문제</dt><dd>마우스 중심의 작은 UI가 태블릿 환경에 맞지 않는 문제.</dd></div>
+                    <div><dt>의미</dt><dd>클릭 중심에서 직접 조작 중심으로 이동한다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage">
+          <div class="stage-number">5</div>
+          <div class="stage-card">
+            <div class="stage-head">
+              <h3>예측 인터페이스 해결</h3>
+              <span>Predictive UI</span>
+            </div>
+            <div class="feature-grid">
+              <details class="feature">
+                <summary>Contextual Task Bar</summary>
+                <div class="feature-body">
+                  <dl>
+                    <div><dt>역할</dt><dd>현재 선택 상태에 따라 다음에 할 만한 작업을 가까이에 표시한다.</dd></div>
+                    <div><dt>해결 문제</dt><dd>기능이 너무 많아 사용자가 다음 행동을 찾기 어려운 문제.</dd></div>
+                    <div><dt>의미</dt><dd>사용자가 찾는 UI에서 시스템이 제안하는 UI로 변화한다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <details class="feature">
+                <summary>Quick Actions</summary>
+                <div class="feature-body">
+                  <dl>
+                    <div><dt>역할</dt><dd>반복적인 작업을 짧은 명령으로 실행한다.</dd></div>
+                    <div><dt>해결 문제</dt><dd>여러 단계 메뉴를 거쳐야 하는 비효율.</dd></div>
+                    <div><dt>의미</dt><dd>복잡한 명령을 단축 행동으로 압축한다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage">
+          <div class="stage-number">6</div>
+          <div class="stage-card">
+            <div class="stage-head">
+              <h3>생성 인터페이스 해결</h3>
+              <span>Generative UI</span>
+            </div>
+            <div class="feature-grid">
+              <details class="feature">
+                <summary>Firefly / Generative AI</summary>
+                <div class="feature-body">
+                  <dl>
+                    <div><dt>역할</dt><dd>텍스트나 조건을 기반으로 색상, 벡터, 그래픽을 생성한다.</dd></div>
+                    <div><dt>해결 문제</dt><dd>모든 시각 요소를 직접 제작해야 하는 시간 부담.</dd></div>
+                    <div><dt>의미</dt><dd>제작자가 직접 그리는 사람에서 방향을 지시하고 선택하는 사람으로 이동한다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <details class="feature">
+                <summary>Text to Vector</summary>
+                <div class="feature-body">
+                  <dl>
+                    <div><dt>역할</dt><dd>텍스트 프롬프트를 벡터 그래픽으로 변환한다.</dd></div>
+                    <div><dt>해결 문제</dt><dd>초기 시안 제작에 시간이 오래 걸리는 문제.</dd></div>
+                    <div><dt>의미</dt><dd>손-도구 중심 제작에서 언어-의도 중심 제작으로 변화한다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+              <details class="feature">
+                <summary>Generative Recolor</summary>
+                <div class="feature-body">
+                  <dl>
+                    <div><dt>역할</dt><dd>프롬프트나 테마에 따라 색상 조합을 자동 제안한다.</dd></div>
+                    <div><dt>해결 문제</dt><dd>여러 컬러 버전을 수동으로 만들어야 하는 문제.</dd></div>
+                    <div><dt>의미</dt><dd>색상 탐색을 수작업에서 자동 실험으로 전환한다.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" id="insight">
+      <div class="insight">
+        <div>
+          <div class="eyebrow">Core Insight</div>
+          <h2>Illustrator UI의 핵심 변화</h2>
+        </div>
+        <div>
+          <p>
+            Illustrator의 인터페이스는 “더 잘 그리기”보다 “나중에 다시 고칠 수 있는 상태를 보존하기” 위해 발전했다.
+            그래서 메뉴, 툴바, 레이어, Appearance, Properties, Export, AI는 모두 인간의 기억·수정·관리 부담을 줄이는 방향으로 연결된다.
+          </p>
+          <div class="flow" style="margin-top: 22px;">
+            <span class="pill">기능 기억</span>
+            <span class="pill">객체 선택</span>
+            <span class="pill">의도 전달</span>
+            <span class="pill">결과 생성</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Based on the provided Adobe Illustrator interface evolution structure.
+  </footer>
+</body>
+</html>
